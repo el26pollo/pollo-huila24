@@ -1,0 +1,255 @@
+body {
+    background-color: #001f3f;
+    /* Azul noche */
+    color: white;
+    font-family: 'Mountains of Christmas', cursive;
+    text-align: center;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.mensaje-navidad {
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px #ff0000, 0 0 20px #ffc700;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #fff;
+    animation: animar-brillo 3s infinite ease-in-out, flotar 5s infinite ease-in-out;
+}
+
+.mensaje-navidad span {
+    display: block;
+    font-size: 3rem;
+    color: #ffd700;
+    /* Dorado */
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffc300;
+    animation: animar-brillo-span 3s infinite ease-in-out;
+    animation-delay: 0.5s;
+}
+
+.arbol-container {
+    position: relative;
+    width: 200px;
+    height: 350px;
+}
+
+.estrella {
+    font-size: 3rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700;
+    }
+
+    to {
+        text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700;
+    }
+}
+
+@keyframes animar-brillo {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ffc700;
+    }
+
+    50% {
+        text-shadow: 0 0 20px #fff, 0 0 40px #ffc700, 0 0 50px #ffc700;
+    }
+}
+
+@keyframes animar-brillo-span {
+
+    0%,
+    100% {
+        color: #ffd700;
+        text-shadow: 0 0 10px #ffd700, 0 0 20px #ffc300;
+    }
+
+    50% {
+        color: #fff;
+        text-shadow: 0 0 20px #fff, 0 0 30px #ffd700;
+    }
+}
+
+@keyframes flotar {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.copa-arbol {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.copa-arbol.top {
+    border-bottom: 100px solid #228B22;
+    /* Verde bosque */
+    top: 30px;
+}
+
+.copa-arbol.middle {
+    border-bottom: 120px solid #3CB371;
+    /* Verde mar medio */
+    top: 80px;
+}
+
+.copa-arbol.bottom {
+    border-bottom: 140px solid #6B8E23;
+    /* Verde oliva */
+    top: 140px;
+}
+
+.tronco {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background-color: #8B4513;
+    /* Marrón silla de montar */
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- Estilos para Nieve y Luces (JavaScript) --- */
+.copo-de-nieve {
+    position: fixed;
+    top: -10px;
+    background-color: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: nevar linear infinite;
+    z-index: 10;
+}
+
+@keyframes nevar {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+@keyframes sway {
+    0% {
+        margin-left: 0px;
+    }
+
+    25% {
+        margin-left: 20px;
+    }
+
+    50% {
+        margin-left: -20px;
+    }
+
+    75% {
+        margin-left: 15px;
+    }
+
+    100% {
+        margin-left: 0px;
+    }
+}
+
+.luz {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+.luz.on.rojo {
+    background-color: #ff0000;
+    box-shadow: 0 0 10px #ff0000, 0 0 15px #ff0000;
+}
+
+.luz.on.azul {
+    background-color: #0077ff;
+    box-shadow: 0 0 10px #0077ff, 0 0 15px #0077ff;
+}
+
+.luz.on.amarillo {
+    background-color: #ffd700;
+    box-shadow: 0 0 10px #ffd700, 0 0 15px #ffd700;
+}
+
+.luz.on.verde {
+    background-color: #00ff00;
+    box-shadow: 0 0 10px #00ff00, 0 0 15px #00ff00;
+}
+
+/* --- Efecto de Escarcha --- */
+.escarcha {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.escarcha::before,
+.escarcha::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, #ffd700 1px, transparent 1px),
+        radial-gradient(circle, #ffffff 1px, transparent 1px);
+    background-repeat: repeat;
+    animation: animar-escarcha 15s linear infinite;
+}
+
+.escarcha::before {
+    background-size: 80px 80px, 120px 120px;
+    opacity: 0.6;
+}
+
+.escarcha::after {
+    background-size: 60px 60px, 100px 100px;
+    animation-duration: 10s;
+    /* Velocidad diferente para dar profundidad */
+    animation-delay: -5s;
+    opacity: 0.8;
+}
+
+@keyframes animar-escarcha {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(100%);
+    }
+}
